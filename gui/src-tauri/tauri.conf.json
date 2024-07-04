@@ -21,6 +21,12 @@
       }
     ],
     "security": {
+			"assetProtocol": {
+				"enable": false,
+				"scope": []
+			},
+			"dangerousDisableAssetCspModification": false,
+			"freezePrototype": false,
       "capabilities": ["main-capability"]
     },
 		"withGlobalTauri": true
