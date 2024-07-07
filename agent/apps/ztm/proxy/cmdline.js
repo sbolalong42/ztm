@@ -24,8 +24,8 @@ export default function (argv, { commands, help }) {
   var pattern = patterns[bestIndex]
 
   if (isHelpCommand) {
+    var lines = ['']
     if (best > 0) {
-      var lines = ['']
       if (cmd.title) lines.push(cmd.title, '')
       if (cmd.options) {
         lines.push(`Usage: ${program} ${cmd.usage} [options...]`, '')
@@ -33,10 +33,20 @@ export default function (argv, { commands, help }) {
       } else {
         lines.push(`Usage: ${program} ${cmd.usage}`)
       }
-      return help(lines.join('\n'))
     } else {
-      return help()
+      var maxCommandWidth = 0
+      commands.forEach(cmd => {
+        if (cmd.usage.length > maxCommandWidth) {
+          maxCommandWidth = cmd.usage.length
+        }
+      })
+      lines.push(`Commands:`, '')
+      commands.forEach(cmd => {
+        lines.push(`  ${program} ${cmd.usage.padEnd(maxCommandWidth)}   ${cmd.title}`)
+      })
+      lines.push('', `Type '${program} help <command>' for detailed info.`, '')
     }
+    return help(lines.join('\n'), pattern.slice(0, best))
   }
 
   try {
