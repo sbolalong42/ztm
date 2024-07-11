@@ -1,7 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue';
-import PipyProxyService from '@/service/PipyProxyService';
-import MeshSelector from './common/MeshSelector.vue'
+import ZtmService from '@/service/ZtmService';
 import { useRoute } from 'vue-router'
 import { useToast } from "primevue/usetoast";
 import { isAdmin } from "@/service/common/authority-utils";
@@ -18,7 +17,7 @@ const selected = ref(props.mesh);
 const endpoints = ref([]);
 const route = useRoute();
 const toast = useToast();
-const pipyProxyService = new PipyProxyService();
+const ztmService = new ZtmService();
 const loading = ref(false);
 const scope = ref('public');
 const newConfig = {
@@ -38,7 +37,7 @@ const getEndpoints = () => {
 	if(!selected.value){
 		return;
 	}
-	pipyProxyService.getEndpoints(selected.value)
+	ztmService.getEndpoints(selected.value)
 		.then(res => {
 			console.log("Endpoints:")
 			console.log(res)
@@ -67,7 +66,7 @@ watch(()=> selected,()=>{
 })
 const commit = () => {
 	loading.value = true;
-	pipyProxyService.createService({
+	ztmService.createService({
 		mesh: selected.value,
 		ep: config.value.ep,
 		name: config.value.name,
@@ -108,7 +107,7 @@ const loaddata = () => {
 		mesh:props.mesh,
 		proto:props.proto,
 	});
-	pipyProxyService.getService({
+	ztmService.getService({
 		name:props.pid,
 		ep:props.ep,
 		mesh:props.mesh,

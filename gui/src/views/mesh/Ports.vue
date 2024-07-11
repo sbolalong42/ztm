@@ -1,14 +1,13 @@
 <script setup>
 import { ref,onActivated,watch, computed } from "vue";
 import { useRouter } from 'vue-router'
-import PipyProxyService from '@/service/PipyProxyService';
-import MeshSelector from './common/MeshSelector.vue'
+import ZtmService from '@/service/ZtmService';
 import { useStore } from 'vuex';
 import { useConfirm } from "primevue/useconfirm";
 
 const store = useStore();
 const router = useRouter();
-const pipyProxyService = new PipyProxyService();
+const ztmService = new ZtmService();
 const confirm = useConfirm();
 const loading = ref(false);
 const loader = ref(false);
@@ -30,7 +29,7 @@ onActivated(()=>{
 	getEndpoints();
 })
 const deletePort = (port) => {
-	pipyProxyService.deletePort({
+	ztmService.deletePort({
 		mesh:selectedMesh.value?.name,
 		ep:selectedMesh.value?.agent?.id,
 		proto: port.protocol,
@@ -42,7 +41,7 @@ const deletePort = (port) => {
 }
 
 const getEndpoints = () => {
-	pipyProxyService.getEndpoints(selectedMesh.value?.name)
+	ztmService.getEndpoints(selectedMesh.value?.name)
 		.then(res => {
 			res.forEach((ep) => {
 				endpointMap.value[ep.id] = ep;
@@ -57,7 +56,7 @@ const getPorts = () => {
 		loading.value = true;
 		loader.value = true;
 		setTimeout(()=>{
-			pipyProxyService.getPorts({
+			ztmService.getPorts({
 				mesh:selectedMesh.value?.name,
 				ep:_ep
 			})

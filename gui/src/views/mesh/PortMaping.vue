@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onActivated, computed } from 'vue';
-import PipyProxyService from '@/service/PipyProxyService';
+import ZtmService from '@/service/ZtmService';
 import { useRoute } from 'vue-router'
 import { useToast } from "primevue/usetoast";
 import { isAdmin } from "@/service/common/authority-utils";
@@ -45,7 +45,7 @@ const props = defineProps({
 });
 const route = useRoute();
 const toast = useToast();
-const pipyProxyService = new PipyProxyService();
+const ztmService = new ZtmService();
 const loading = ref(false);
 const config = ref({
 	protocol: props.proto,
@@ -96,7 +96,7 @@ const commit = () => {
 	console.log('commit port:')
 	console.log(d)
 	loading.value = true;
-	pipyProxyService.createPort(d)
+	ztmService.createPort(d)
 		.then(res => {
 			loading.value = false;
 			console.log(res)

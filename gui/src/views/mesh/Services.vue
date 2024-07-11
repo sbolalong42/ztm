@@ -1,9 +1,8 @@
 <script setup>
 import { ref, onMounted,onActivated, computed,watch } from "vue";
 import { useRouter } from 'vue-router'
-import PipyProxyService from '@/service/PipyProxyService';
+import ZtmService from '@/service/ZtmService';
 import ServiceCreate from './ServiceCreate.vue'
-import MeshSelector from './common/MeshSelector.vue'
 import PortMaping from './PortMaping.vue'
 import { useConfirm } from "primevue/useconfirm";
 import { useStore } from 'vuex';
@@ -11,7 +10,7 @@ const store = useStore();
 
 const confirm = useConfirm();
 const router = useRouter();
-const pipyProxyService = new PipyProxyService();
+const ztmService = new ZtmService();
 const services = ref([]);
 const endpointMap = ref({});
 const endpoints = ref([]);
@@ -43,7 +42,7 @@ const deleteService = () => {
 		return;
 	}
 	const ep = endpointMap.value[service.ep?.id]?.name|| 'Unnamed EP';
-	pipyProxyService.deleteService({
+	ztmService.deleteService({
 		name: service.name,
 		proto: service.protocol,
 		mesh:selectedMesh.value?.name,
@@ -59,7 +58,7 @@ const deleteService = () => {
 }
 
 const getEndpoints = () => {
-	pipyProxyService.getEndpoints(selectedMesh.value?.name)
+	ztmService.getEndpoints(selectedMesh.value?.name)
 		.then(res => {
 			endpoints.value = res;
 			res.forEach((ep) => {
@@ -74,7 +73,7 @@ const getServices = () => {
 	loading.value = true;
 	loader.value = true;
 	if(!!selectedMesh.value){
-		pipyProxyService.getServices({
+		ztmService.getServices({
 			mesh:selectedMesh.value?.name,
 			ep:props.embed?props.ep:null
 		})
@@ -99,7 +98,7 @@ const getServices = () => {
 
 const getPorts = () => {
 	portMap.value = {}
-	pipyProxyService.getPorts({
+	ztmService.getPorts({
 		mesh:selectedMesh.value?.name,
 		ep:props.embed?props.ep:selectedMesh.value?.agent?.id
 	})
