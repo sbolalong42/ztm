@@ -1,5 +1,5 @@
 import _ from "lodash";
-import tunnel from "./modules/tunnel";
+import main from "./main";
 import EmptyLayout from '../../../common/layout/EmptyLayout.vue';
 
 const options = {
@@ -24,7 +24,7 @@ const options = {
         component: EmptyLayout,
 				redirect: "/main",
         children: [
-					tunnel
+					main
 				]
     },
   ],
