@@ -1,7 +1,10 @@
 #!/usr/bin/env -S pipy --args
 
 try {
-  parseArgv(['./scan.js', ...pipy.argv.slice(1)], {
+  var argv = [...pipy.argv]
+  argv[1] ??= 'help'
+
+  parseArgv(argv, {
     commands: [
       {
         title: 'Scan for listening ports on a host',
